@@ -1,0 +1,39 @@
+﻿@model IEnumerable<CarBrandEX.Models.CarBrandVM>
+<html>
+    <head>
+        <title>Index</title>
+    </head>
+    <body>
+        <table border="1">
+       <tr>
+            <td>
+                @using (Html.BeginForm("SearchBYCity", "Home", FormMethod.Post))
+                {
+                    @:Select City:@Html.DropDownList("CityID")
+                    <input type="submit" value="Search" />
+                }
+            </td>
+       </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(p=>p.CarBrandName)
+
+            </th>
+            <th>
+                @Html.DisplayNameFor(p=>p.CountOfCars)
+            </th>
+        </tr>
+        @foreach(var temp in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(p => temp.CarBrandName)
+                </td>
+                <td>
+                    @Html.DisplayFor(p => temp.CountOfCars)
+                </td>
+            </tr>
+        }
+    </table>
+    </body>
+</html>
